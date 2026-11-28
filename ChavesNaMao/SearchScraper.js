@@ -17,7 +17,7 @@ const BROWSERCONFIGS = {
 // colaborate more with the scraper
 const SCRAPERCONFIGS = {
 
-    scrollTimeout: 15
+    scrollTimeout: 50
 }
 puppeteer.use(StealthPlugin());
 

@@ -9,7 +9,6 @@ export async function DistanceScraper(browser, address, city) {
 
     // Try catch to avoid erros
     try {
-        
         // Fills in the search inputs in google maps
         await mapsPage.waitForSelector('input[aria-label*="ponto de partida"]', { timeout: 10000 });
         const startInput = await mapsPage.$('input[aria-label*="ponto de partida"]');
