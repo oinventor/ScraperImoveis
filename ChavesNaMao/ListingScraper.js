@@ -32,17 +32,27 @@ export async function ListingScraper(browser, link){
         street: null,
         distance: null
     }
-/* Needs complete redo
+
+    // gets rid of the pesky fucking cooki div
+    try {
+        await listingPage.waitForSelector('div[data-slot="lgpd-banner"]', {timeout: 1000});
+        await listingPage.click('div[data-slot="lgpd-banner"] button');
+    } catch (error) {
+        
+    }
+
     // Phone commands block
     try {   
         // Awaits for the phone button, then cliks it
-        await listingPage.waitForSelector('button[id*="openTel"]', { timeout: 5000 });
-        await listingPage.click("#openTel");
+        await listingPage.waitForSelector('#openTel b', {timeout: 5000});
+        await new Promise((resolve) => setTimeout(resolve, 2500));
+        await listingPage.click('#openTel b');
         // This trycatch is for the case that the forms does not appear and goes direcly to the contact pop up
         try {
 
             // Awaits for the phones name input to appear, just in case :)
             await listingPage.waitForSelector('div[aria-labelledby*="leads"]', { timeout: 5000 });
+            await new Promise((resolve) => setTimeout(resolve, 500));
             
             // Sets the variables for the input. Theoretically you can use a single variable and then go putting the inputs
             // But it gets confusing realy fast and, I think it`s just better to do it in blocks
@@ -59,25 +69,23 @@ export async function ListingScraper(browser, link){
             await phoneInput.type('11969699669');
             // The method type also has the option to add delay to the typing acion, example type("string", { delay: 30 })
             // This delay will make the typing action slower the more delay. Puting none will make super fast =D 
-
+            
             // Clicks the submit button
-            await listingPage.click('button[class*="style_cta"]');
+            await listingPage.click('div[aria-labelledby*="leads"] button[class*="style_cta"]');
             // "BUT ITS A INPUT ELEMENT, WHY NO DO THE CLICK SIMILARLY TO THE WAY YOU DID BEFOUR???"
             // I tried, but it did not work properly. For some reson the site hides the input by putting a label "colision" box
             // o top of the submit input. This couses puppeteer to no be abble to "see" the submit button.
             // And, for this reason I used the $eval. This way, I`m executing the click to submit action direcly trough the DOM
-
+            await new Promise((resolve) => setTimeout(resolve, 2500));
         } catch (error) {
-            
             // If needed, put something in here
         }
 
     // I thouth in putting the not found phone number in here, but I will do that on the block of info filling
     } catch (error) {
-
         // If needed, put something in here
     }
-*/
+
     // Info filling block
 
     // Once again doing a moutanin of trycatches, but now is 23:06, my brain is melting, and this is the second time
@@ -125,7 +133,7 @@ export async function ListingScraper(browser, link){
         console.log("Description not found");
         description = "Not found";
     }
-    /* Needs complete redo
+
     // PhoneNumber
     try {
 
@@ -144,7 +152,7 @@ export async function ListingScraper(browser, link){
             listingObj.phoneNumber = "Not found";
         }
     }
-    */
+
     // Total Area
     try {
 
