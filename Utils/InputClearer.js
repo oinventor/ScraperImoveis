@@ -5,6 +5,7 @@
  * @param {String} selector 
  */
 
+// This facilitates and decreases the lenght of the script
 export default async function InputClearer(page, selector){
     await page.click(selector);
     await Promise.all([

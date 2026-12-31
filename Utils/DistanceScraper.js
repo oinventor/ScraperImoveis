@@ -33,10 +33,10 @@ export default async function DistanceScraper(browser, listignsArr) {
         // Do not like this block of code. To big and to boring, I wanted something better, but could not think of something
         let rawAdress = listignsArr[i].city;
         let comaLastIndex = rawAdress.lastIndexOf(',');
-        listignsArr[i].city = rawAdress.slice(comaLastIndex ++).trim();
+        listignsArr[i].city = rawAdress.slice(comaLastIndex + 1).trim();
         let processedAdress = rawAdress.slice(0, comaLastIndex).trim();
         comaLastIndex = processedAdress.lastIndexOf(',');
-        listignsArr[i].neighborhood = processedAdress.slice(comaLastIndex ++).trim();
+        listignsArr[i].neighborhood = processedAdress.slice(comaLastIndex + 1).trim();
         listignsArr[i].street = processedAdress.slice(0, comaLastIndex);
         if (rawAdress.includes('Localização aproximada')) {
             // @ts-ignore

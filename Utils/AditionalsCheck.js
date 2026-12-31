@@ -9,6 +9,7 @@
  * @returns {Promise<number>}
  */
 
+// This facilitates and decreases the lenght of the script
 export default async function AditionalsCheck(checkFor, queryString, page, description) {
     const ElementsTXT = await page.evaluate(/**@return {String[]}*/(queryString) => {
         //@ts-ignore

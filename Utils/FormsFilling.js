@@ -5,6 +5,7 @@
  * @param {String[]} selector 
  */
 
+// This facilitates and decreases the lenght of the script
 export default async function PhoneInputing(page, selector) {
     await page.waitForSelector(selector[0]);
     await page.type(selector[0], "anteDigimon@gmail.com");

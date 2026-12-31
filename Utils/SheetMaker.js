@@ -1,8 +1,15 @@
+// @ts-check
+
 // Imports
 import xlsx from "xlsx";
 
+/**
+ * @param {Object[]} objArr 
+ * @returns {String}
+ */
+
 // Exports
-export async function SheetGenerator(objArr) {
+export default function SheetGenerator(objArr) {
 
     // Creating new workbook with this
     const workbook = xlsx.utils.book_new();
