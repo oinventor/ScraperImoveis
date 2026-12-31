@@ -3,26 +3,26 @@
 /**
  * 
  * @param {String} checkFor 
- * @param {String} inside 
+ * @param {String} queryString 
  * @param {import("puppeteer").Page} page 
  * @param {String} description 
  * @returns {Promise<number>}
  */
 
-export default async function AditionalsCheck(checkFor, inside, page, description) {
-    const ElementsTXT = await page.evaluate(/**@return {String[]}*/() => {
+export default async function AditionalsCheck(checkFor, queryString, page, description) {
+    const ElementsTXT = await page.evaluate(/**@return {String[]}*/(queryString) => {
         //@ts-ignore
-        return document.querySelectorAll(inside)?.forEach(element => {
+        return document.querySelectorAll(queryString)?.forEach(element => {
             /**@type {String[]} */
             const ElementsTXT = [];
-            ElementsTXT.push(element.textContent);
+            ElementsTXT.push(element.textContent.toLowerCase());
             return ElementsTXT;
         });
-    });
-    if(ElementsTXT?.includes(checkFor)){
+    }, queryString);
+    if(ElementsTXT?.includes(checkFor.toLowerCase())){
         return 1;
     }
     else{
-        return Number(description.includes(checkFor));
+        return Number((description.toLowerCase()).includes(checkFor.toLowerCase()));
     }
 }

@@ -2,6 +2,7 @@
 
 // Imports
 //import SheetGenerator from "../Utils/SheetMaker.js";
+import DistanceScraper from "../Utils/DistanceScraper.js";
 import ListingScraper from "./ListingScraper.js";
 import puppeteer from "puppeteer-extra";
 import StealthPlugin from "puppeteer-extra-plugin-stealth";
@@ -64,8 +65,8 @@ while (ListingsLinks.length < Quantity && ListingsLinks.length < 100) {
 }
 
 console.log(`quantity ${ListingsLinks.length}`);
-(await ListingScraper(Browser, ListingsLinks)).forEach(element => {
-    console.log(element);
-})
-
+const ScrapedList = await ListingScraper(Browser, ListingsLinks);
+// @ts-ignore
+await DistanceScraper(Browser, ScrapedList);
+console.log(ScrapedList);
 Browser.close();
